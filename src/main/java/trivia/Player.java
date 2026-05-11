@@ -30,6 +30,10 @@ public class Player {
         coins++;
     }
 
+    public boolean hasWon(int winningCoins) {
+        return coins == winningCoins;
+    }
+
     public boolean isInPenaltyBox() {
         return inPenaltyBox;
     }
