@@ -80,38 +80,29 @@ public class Game implements IGame {
    public boolean handleCorrectAnswer() {
       if (players.get(currentPlayer).isInPenaltyBox()) {
          if (isGettingOutOfPenaltyBox) {
-            System.out.println("Answer was correct!!!!");
             players.get(currentPlayer).setInPenaltyBox(false);
-            players.get(currentPlayer).addCoin();
-            System.out.println(players.get(currentPlayer)
-                               + " now has "
-                               + players.get(currentPlayer).getCoins()
-                               + " Gold Coins.");
-
-            boolean winner = didPlayerWin();
-            nextPlayer();
-
-            return winner;
+            return awardCoinAndCheckWin();
          } else {
             nextPlayer();
             return true;
          }
-
-
       } else {
-
-         System.out.println("Answer was correct!!!!");
-         players.get(currentPlayer).addCoin();
-         System.out.println(players.get(currentPlayer)
-                            + " now has "
-                            + players.get(currentPlayer).getCoins()
-                            + " Gold Coins.");
-
-         boolean winner = didPlayerWin();
-         nextPlayer();
-
-         return winner;
+         return awardCoinAndCheckWin();
       }
+   }
+
+   private boolean awardCoinAndCheckWin() {
+      System.out.println("Answer was correct!!!!");
+      players.get(currentPlayer).addCoin();
+      System.out.println(players.get(currentPlayer)
+                         + " now has "
+                         + players.get(currentPlayer).getCoins()
+                         + " Gold Coins.");
+
+      boolean winner = didPlayerWin();
+      nextPlayer();
+
+      return winner;
    }
 
    public boolean wrongAnswer() {
