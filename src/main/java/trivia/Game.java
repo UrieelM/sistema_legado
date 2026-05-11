@@ -99,7 +99,7 @@ public class Game implements IGame {
 
       } else {
 
-         System.out.println("Answer was corrent!!!!");
+         System.out.println("Answer was correct!!!!");
          players.get(currentPlayer).addCoin();
          System.out.println(players.get(currentPlayer)
                             + " now has "
