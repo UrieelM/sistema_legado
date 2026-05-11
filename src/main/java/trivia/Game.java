@@ -6,6 +6,7 @@ import java.util.LinkedList;
 // REFACTOR ME
 public class Game implements IGame {
    private static final int BOARD_SIZE = 12;
+   private static final int WINNING_COINS = 6;
    ArrayList players = new ArrayList();
    int[] positions = new int[6];
    int[] coins = new int[6];
@@ -163,6 +164,6 @@ public class Game implements IGame {
 
 
    private boolean didPlayerWin() {
-      return !(coins[currentPlayer] == 6);
+      return !(coins[currentPlayer] == WINNING_COINS);
    }
 }
