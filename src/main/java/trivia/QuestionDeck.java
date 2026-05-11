@@ -5,6 +5,7 @@ import java.util.LinkedList;
 import java.util.Map;
 
 public class QuestionDeck {
+    private static final int QUESTIONS_PER_CATEGORY = 50;
     private final Map<String, LinkedList<String>> questionsByCategory = new HashMap<>();
 
     public QuestionDeck() {
@@ -14,7 +15,7 @@ public class QuestionDeck {
         questionsByCategory.put("Rock", new LinkedList<>());
         questionsByCategory.put("Geography", new LinkedList<>());
 
-        for (int i = 0; i < 50; i++) {
+        for (int i = 0; i < QUESTIONS_PER_CATEGORY; i++) {
             questionsByCategory.get("Pop").addLast("Pop Question " + i);
             questionsByCategory.get("Science").addLast("Science Question " + i);
             questionsByCategory.get("Sports").addLast("Sports Question " + i);
