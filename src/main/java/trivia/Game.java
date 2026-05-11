@@ -8,7 +8,6 @@ public class Game implements IGame {
    private static final int BOARD_SIZE = 12;
    private static final int WINNING_COINS = 6;
    ArrayList<Player> players = new ArrayList<>();
-   int[] coins = new int[6];
    boolean[] inPenaltyBox = new boolean[6];
 
    LinkedList popQuestions = new LinkedList();
@@ -40,7 +39,6 @@ public class Game implements IGame {
       Player player = new Player(playerName);
       player.setPosition(1);
       players.add(player);
-      coins[howManyPlayers() - 1] = 0;
       inPenaltyBox[howManyPlayers() - 1] = false;
 
       System.out.println(playerName + " was added");
@@ -103,10 +101,10 @@ public class Game implements IGame {
       if (inPenaltyBox[currentPlayer]) {
          if (isGettingOutOfPenaltyBox) {
             System.out.println("Answer was correct!!!!");
-            coins[currentPlayer]++;
+            players.get(currentPlayer).addCoin();
             System.out.println(players.get(currentPlayer)
                                + " now has "
-                               + coins[currentPlayer]
+                               + players.get(currentPlayer).getCoins()
                                + " Gold Coins.");
 
             boolean winner = didPlayerWin();
@@ -122,10 +120,10 @@ public class Game implements IGame {
       } else {
 
          System.out.println("Answer was corrent!!!!");
-         coins[currentPlayer]++;
+         players.get(currentPlayer).addCoin();
          System.out.println(players.get(currentPlayer)
                             + " now has "
-                            + coins[currentPlayer]
+                            + players.get(currentPlayer).getCoins()
                             + " Gold Coins.");
 
          boolean winner = didPlayerWin();
@@ -146,7 +144,7 @@ public class Game implements IGame {
 
 
    private boolean didPlayerWin() {
-      return !(coins[currentPlayer] == WINNING_COINS);
+      return !(players.get(currentPlayer).getCoins() == WINNING_COINS);
    }
 
    private void nextPlayer() {
