@@ -81,6 +81,7 @@ public class Game implements IGame {
       if (players.get(currentPlayer).isInPenaltyBox()) {
          if (isGettingOutOfPenaltyBox) {
             System.out.println("Answer was correct!!!!");
+            players.get(currentPlayer).setInPenaltyBox(false);
             players.get(currentPlayer).addCoin();
             System.out.println(players.get(currentPlayer)
                                + " now has "
