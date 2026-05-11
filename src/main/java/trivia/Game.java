@@ -35,7 +35,7 @@ public class Game implements IGame {
       return (howManyPlayers() >= 2);
    }
 
-   public boolean add(String playerName) {
+   public boolean addPlayer(String playerName) {
       positions[howManyPlayers()] = 1;
       coins[howManyPlayers()] = 0;
       inPenaltyBox[howManyPlayers()] = false;
