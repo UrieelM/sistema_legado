@@ -8,7 +8,6 @@ public class Game implements IGame {
    private static final int BOARD_SIZE = 12;
    private static final int WINNING_COINS = 6;
    ArrayList<Player> players = new ArrayList<>();
-   int[] positions = new int[6];
    int[] coins = new int[6];
    boolean[] inPenaltyBox = new boolean[6];
 
@@ -38,10 +37,11 @@ public class Game implements IGame {
    }
 
    public boolean addPlayer(String playerName) {
-      positions[howManyPlayers()] = 1;
-      coins[howManyPlayers()] = 0;
-      inPenaltyBox[howManyPlayers()] = false;
-      players.add(new Player(playerName));
+      Player player = new Player(playerName);
+      player.setPosition(1);
+      players.add(player);
+      coins[howManyPlayers() - 1] = 0;
+      inPenaltyBox[howManyPlayers() - 1] = false;
 
       System.out.println(playerName + " was added");
       System.out.println("They are player number " + players.size());
@@ -86,15 +86,16 @@ public class Game implements IGame {
 
 
    private String currentCategory() {
-      if (positions[currentPlayer] - 1 == 0) return "Pop";
-      if (positions[currentPlayer] - 1 == 4) return "Pop";
-      if (positions[currentPlayer] - 1 == 8) return "Pop";
-      if (positions[currentPlayer] - 1 == 1) return "Science";
-      if (positions[currentPlayer] - 1 == 5) return "Science";
-      if (positions[currentPlayer] - 1 == 9) return "Science";
-      if (positions[currentPlayer] - 1 == 2) return "Sports";
-      if (positions[currentPlayer] - 1 == 6) return "Sports";
-      if (positions[currentPlayer] - 1 == 10) return "Sports";
+      Player player = players.get(currentPlayer);
+      if (player.getPosition() - 1 == 0) return "Pop";
+      if (player.getPosition() - 1 == 4) return "Pop";
+      if (player.getPosition() - 1 == 8) return "Pop";
+      if (player.getPosition() - 1 == 1) return "Science";
+      if (player.getPosition() - 1 == 5) return "Science";
+      if (player.getPosition() - 1 == 9) return "Science";
+      if (player.getPosition() - 1 == 2) return "Sports";
+      if (player.getPosition() - 1 == 6) return "Sports";
+      if (player.getPosition() - 1 == 10) return "Sports";
       return "Rock";
    }
 
@@ -154,12 +155,13 @@ public class Game implements IGame {
    }
 
    private void movePlayerAndAskQuestion(int roll) {
-      positions[currentPlayer] = positions[currentPlayer] + roll;
-      if (positions[currentPlayer] > BOARD_SIZE) positions[currentPlayer] = positions[currentPlayer] - BOARD_SIZE;
+      Player player = players.get(currentPlayer);
+      player.setPosition(player.getPosition() + roll);
+      if (player.getPosition() > BOARD_SIZE) player.setPosition(player.getPosition() - BOARD_SIZE);
 
-      System.out.println(players.get(currentPlayer)
+      System.out.println(player.getName()
                          + "'s new location is "
-                         + positions[currentPlayer]);
+                         + player.getPosition());
       System.out.println("The category is " + currentCategory());
       askQuestion();
    }
