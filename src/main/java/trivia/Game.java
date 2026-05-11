@@ -7,7 +7,7 @@ import java.util.LinkedList;
 public class Game implements IGame {
    private static final int BOARD_SIZE = 12;
    private static final int WINNING_COINS = 6;
-   ArrayList players = new ArrayList();
+   ArrayList<Player> players = new ArrayList<>();
    int[] positions = new int[6];
    int[] coins = new int[6];
    boolean[] inPenaltyBox = new boolean[6];
@@ -41,7 +41,7 @@ public class Game implements IGame {
       positions[howManyPlayers()] = 1;
       coins[howManyPlayers()] = 0;
       inPenaltyBox[howManyPlayers()] = false;
-      players.add(playerName);
+      players.add(new Player(playerName));
 
       System.out.println(playerName + " was added");
       System.out.println("They are player number " + players.size());
