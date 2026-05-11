@@ -61,29 +61,14 @@ public class Game implements IGame {
             isGettingOutOfPenaltyBox = true;
 
             System.out.println(players.get(currentPlayer) + " is getting out of the penalty box");
-            positions[currentPlayer] = positions[currentPlayer] + roll;
-            if (positions[currentPlayer] > BOARD_SIZE) positions[currentPlayer] = positions[currentPlayer] - BOARD_SIZE;
-
-            System.out.println(players.get(currentPlayer)
-                               + "'s new location is "
-                               + positions[currentPlayer]);
-            System.out.println("The category is " + currentCategory());
-            askQuestion();
+            movePlayerAndAskQuestion(roll);
          } else {
             System.out.println(players.get(currentPlayer) + " is not getting out of the penalty box");
             isGettingOutOfPenaltyBox = false;
          }
 
       } else {
-
-         positions[currentPlayer] = positions[currentPlayer] + roll;
-         if (positions[currentPlayer] > BOARD_SIZE) positions[currentPlayer] = positions[currentPlayer] - BOARD_SIZE;
-
-         System.out.println(players.get(currentPlayer)
-                            + "'s new location is "
-                            + positions[currentPlayer]);
-         System.out.println("The category is " + currentCategory());
-         askQuestion();
+         movePlayerAndAskQuestion(roll);
       }
 
    }
@@ -166,5 +151,16 @@ public class Game implements IGame {
    private void nextPlayer() {
       currentPlayer++;
       if (currentPlayer == players.size()) currentPlayer = 0;
+   }
+
+   private void movePlayerAndAskQuestion(int roll) {
+      positions[currentPlayer] = positions[currentPlayer] + roll;
+      if (positions[currentPlayer] > BOARD_SIZE) positions[currentPlayer] = positions[currentPlayer] - BOARD_SIZE;
+
+      System.out.println(players.get(currentPlayer)
+                         + "'s new location is "
+                         + positions[currentPlayer]);
+      System.out.println("The category is " + currentCategory());
+      askQuestion();
    }
 }
