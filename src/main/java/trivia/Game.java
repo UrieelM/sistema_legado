@@ -71,9 +71,9 @@ public class Game implements IGame {
       if (player.getPosition() - 1 == 1) return "Science";
       if (player.getPosition() - 1 == 5) return "Science";
       if (player.getPosition() - 1 == 9) return "Science";
-      if (player.getPosition() - 1 == 2) return "Sports";
-      if (player.getPosition() - 1 == 6) return "Sports";
-      if (player.getPosition() - 1 == 10) return "Sports";
+      if (player.getPosition() - 1 == 2) return "Geography";
+      if (player.getPosition() - 1 == 6) return "Geography";
+      if (player.getPosition() - 1 == 10) return "Geography";
       return "Rock";
    }
 

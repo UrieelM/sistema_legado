@@ -12,12 +12,14 @@ public class QuestionDeck {
         questionsByCategory.put("Science", new LinkedList<>());
         questionsByCategory.put("Sports", new LinkedList<>());
         questionsByCategory.put("Rock", new LinkedList<>());
+        questionsByCategory.put("Geography", new LinkedList<>());
 
         for (int i = 0; i < 50; i++) {
             questionsByCategory.get("Pop").addLast("Pop Question " + i);
             questionsByCategory.get("Science").addLast("Science Question " + i);
             questionsByCategory.get("Sports").addLast("Sports Question " + i);
             questionsByCategory.get("Rock").addLast("Rock Question " + i);
+            questionsByCategory.get("Geography").addLast("Geography Question " + i);
         }
     }
 
